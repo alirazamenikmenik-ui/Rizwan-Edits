@@ -6,11 +6,11 @@ on:
       output_name:
         description: "Output MP4 filename"
         required: true
-        default: "pakistan_landa_market.mp4"
+        default: "rs_motors_kia_sportage_short.mp4"
       fps:
         description: "Frame rate (24 for cinematic long-form, 30 for Shorts)"
         required: true
-        default: "24"
+        default: "30"
       quality:
         description: "Render quality (draft | looks | delivery)"
         required: true
@@ -58,8 +58,8 @@ jobs:
 
       - name: Render Video to MP4
         env:
-          OUT_NAME: ${{ inputs.output_name || 'pakistan_landa_market.mp4' }}
-          FPS: ${{ inputs.fps || '24' }}
+          OUT_NAME: ${{ inputs.output_name || 'rs_motors_kia_sportage_short.mp4' }}
+          FPS: ${{ inputs.fps || '30' }}
           QUALITY: ${{ inputs.quality || 'looks' }}
         run: |
           mkdir -p renders
@@ -78,5 +78,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: render-${{ github.run_number }}
-          name: "Render #${{ github.run_number }} (${{ inputs.output_name || 'pakistan_landa_market.mp4' }})"
+          name: "Render #${{ github.run_number }} (${{ inputs.output_name || 'rs_motors_kia_sportage_short.mp4' }})"
           files: renders/*.mp4
