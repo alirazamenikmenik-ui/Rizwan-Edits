@@ -1,0 +1,11 @@
+node_modules/
+.hyperframes/
+.media/
+.waveform-cache/
+.thumbnails/
+.transcode-cache/
+snapshots/
+renders/
+*.log
+.DS_Store
+Thumbs.db

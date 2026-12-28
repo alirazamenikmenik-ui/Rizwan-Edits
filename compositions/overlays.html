@@ -1,0 +1,258 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "EB Garamond", serif;
+    }
+
+    #ov-curtain {
+      position: absolute;
+      inset: 0;
+      background: #050404;
+      opacity: 0;
+      z-index: 40;
+    }
+
+    #ov-crimson-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(200, 30, 43, 0) 35%, rgba(200, 30, 43, 0.44) 100%);
+      opacity: 0;
+      z-index: 10;
+    }
+
+    /* @Thekohistani Signature Aged Parchment Scroll Banner (upper safe zone, y=292px) */
+    #ov-scroll-wrap {
+      position: absolute;
+      left: 120px;
+      top: 292px;
+      width: 290px;
+      z-index: 26;
+    }
+    .ov-chains {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 38px;
+      height: 18px;
+    }
+    .ov-chain {
+      width: 4px;
+      height: 18px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #5a4a3a 0px,
+        #5a4a3a 4px,
+        #1c1610 4px,
+        #1c1610 7px
+      );
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .ov-parchment {
+      background: linear-gradient(180deg, #b88b4a 0%, #d8b272 22%, #c99c58 78%, #8f642c 100%);
+      border-top: 3px solid #6b471b;
+      border-bottom: 3px solid #593a14;
+      border-left: 6px solid #7c5321;
+      border-right: 6px solid #7c5321;
+      border-radius: 6px;
+      padding: 10px 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    }
+    .ov-scroll-text {
+      font-family: "EB Garamond", serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 1);
+      line-height: 1.05;
+    }
+
+    /* @Thekohistani Editorial Serif Documentary Hook Heading (Frame 0, safe zone x:120..888) */
+    #ov-hook-wrap {
+      position: absolute;
+      left: 120px;
+      top: 430px;
+      width: 768px;
+      text-align: center;
+      z-index: 25;
+    }
+    .ov-kicker-red {
+      display: inline-block;
+      padding: 4px 18px;
+      background: rgba(10, 9, 8, 0.62);
+      font-family: "EB Garamond", serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e62e3d;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
+    }
+    .ov-red-rule {
+      width: 240px;
+      height: 3px;
+      margin: 10px auto 14px;
+      background: #c81e2b;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    .ov-title-serif {
+      font-family: "EB Garamond", serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.96);
+    }
+
+    /* Scene 2 Map Documentary Heading (10 : 1) */
+    #ov-rule-wrap {
+      position: absolute;
+      left: 120px;
+      top: 310px;
+      width: 768px;
+      text-align: center;
+      z-index: 25;
+    }
+    .ov-map-kicker {
+      display: inline-block;
+      padding: 6px 24px;
+      background: rgba(10, 9, 8, 0.65);
+      font-family: "EB Garamond", serif;
+      font-size: 82px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.95);
+    }
+    .ov-map-label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5f5f5;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96);
+      margin-top: 8px;
+    }
+
+    /* Scene 6 Closing Editorial Serif CTA */
+    #ov-cta-wrap {
+      position: absolute;
+      left: 120px;
+      top: 320px;
+      width: 768px;
+      text-align: center;
+      z-index: 25;
+    }
+    .ov-cta-kicker {
+      display: inline-block;
+      padding: 4px 18px;
+      background: rgba(10, 9, 8, 0.62);
+      font-family: "EB Garamond", serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e62e3d;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
+    }
+    .ov-cta-main {
+      font-family: "EB Garamond", serif;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.95);
+    }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920">
+    <div id="ov-crimson-wash" data-layout-ignore></div>
+
+    <!-- @Thekohistani Signature Parchment Date Scroll (top-left safe zone, 0.0 - 9.8s) -->
+    <div id="ov-scroll-wrap" class="clip" data-start="0" data-duration="9.80">
+      <div id="ov-scroll-inner">
+        <div class="ov-chains" data-layout-ignore>
+          <div class="ov-chain"></div>
+          <div class="ov-chain"></div>
+        </div>
+        <div class="ov-parchment">
+          <div class="ov-scroll-text">1206 AD</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame-0 Documentary Serif Heading (0.00 - 5.25s) -->
+    <div id="ov-hook-wrap" class="clip" data-start="0" data-duration="5.25">
+      <div id="ov-hook-inner">
+        <div class="ov-kicker-red">MONGOL EMPIRE</div>
+        <div class="ov-red-rule" data-layout-ignore></div>
+        <div class="ov-title-serif" data-var-text="hook-title">CHANGEZ KHAN KA KHAUFNAAK QANOON</div>
+      </div>
+    </div>
+
+    <!-- Scene 2 Map Documentary Heading during Pause 2 & VO-3 (10.45 - 16.90s) -->
+    <div id="ov-rule-wrap" class="clip" data-start="10.45" data-duration="6.45">
+      <div id="ov-rule-inner">
+        <div class="ov-map-kicker">10 : 1</div>
+        <div class="ov-red-rule" data-layout-ignore></div>
+        <div class="ov-map-label">DAS SIPAHIYON KA GROUP</div>
+      </div>
+    </div>
+
+    <!-- Scene 6 Closing Editorial Serif CTA (52.10 - 57.50s) -->
+    <div id="ov-cta-wrap" class="clip" data-start="52.10" data-duration="5.40">
+      <div id="ov-cta-inner">
+        <div class="ov-cta-kicker">HISTORICAL DOCUMENTARY</div>
+        <div class="ov-red-rule" data-layout-ignore></div>
+        <div class="ov-cta-main" data-var-text="cta-title">FOLLOW FOR MORE HISTORY</div>
+      </div>
+    </div>
+
+    <div id="ov-curtain" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Parchment date scroll settles in cleanly at Frame 0, exits before map chapter
+    tl.fromTo("#ov-scroll-inner", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.3 }, 0);
+    tl.to("#ov-scroll-inner", { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }, 9.50);
+
+    // Hook heading: bold classic serif on Frame 0, exits cleanly at 4.95s
+    tl.fromTo("#ov-hook-inner", { opacity: 1, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.to("#ov-hook-inner", { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }, 4.95);
+
+    // Scene 2 "10 : 1" documentary heading
+    tl.fromTo("#ov-rule-inner", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 10.50);
+    tl.to("#ov-rule-inner", { opacity: 0, y: -12, duration: 0.25, ease: "power2.in" }, 16.60);
+
+    // Crimson tension wash on "Maut ki Saza" + Pause 5 dramatic breathe
+    tl.fromTo("#ov-crimson-wash", { opacity: 0 }, { opacity: 1, duration: 0.40, ease: "power2.out" }, 26.60);
+    tl.to("#ov-crimson-wash", { opacity: 0, duration: 0.45, ease: "power2.in" }, 30.45);
+
+    // Scene 6 Closing CTA
+    tl.fromTo("#ov-cta-inner", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 52.15);
+    tl.to("#ov-cta-inner", { opacity: 0, duration: 0.35, ease: "power2.in" }, 57.10);
+
+    // Clean @Thekohistani dip-to-black chapter transitions
+    const dips = [10.25, 20.25, 31.05, 38.85, 51.85];
+    for (const t of dips) {
+      tl.fromTo("#ov-curtain", { opacity: 0 }, { opacity: 0.88, duration: 0.14, ease: "power2.in" }, t - 0.14);
+      tl.to("#ov-curtain", { opacity: 0, duration: 0.20, ease: "power2.out" }, t);
+    }
+
+    // Final smooth fade to black
+    tl.fromTo("#ov-curtain", { opacity: 0 }, { opacity: 1, duration: 0.60, ease: "power2.inOut" }, 57.35);
+
+    window.__timelines["overlays"] = tl;
+    tl.seek(0);
+  </script>
+</template>

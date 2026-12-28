@@ -1,0 +1,82 @@
+name: Render Kohistani Video (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      output_name:
+        description: "Output MP4 filename"
+        required: true
+        default: "kohistani_video.mp4"
+      fps:
+        description: "Frame rate (24 for cinematic long-form, 30 for Shorts)"
+        required: true
+        default: "30"
+      quality:
+        description: "Render quality (draft | looks | delivery)"
+        required: true
+        default: "looks"
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "compositions/**"
+      - "assets/**"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg & Chromium dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Cache HyperFrames browser & fonts
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hyperframes
+          key: hyperframes-cache-v1-${{ runner.os }}
+
+      - name: Install HyperFrames CLI & ensure headless Chrome
+        run: |
+          npm install -g hyperframes@0.10.33
+          hyperframes browser ensure
+
+      - name: Render Video to MP4
+        env:
+          OUT_NAME: ${{ inputs.output_name || 'kohistani_video.mp4' }}
+          FPS: ${{ inputs.fps || '30' }}
+          QUALITY: ${{ inputs.quality || 'looks' }}
+        run: |
+          mkdir -p renders
+          hyperframes render . --fps "$FPS" --quality "$QUALITY" -o "renders/$OUT_NAME"
+          ls -lh "renders/$OUT_NAME"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -of compact=p=0:nk=0 "renders/$OUT_NAME"
+
+      - name: Upload MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video
+          path: renders/*.mp4
+          retention-days: 14
+
+      - name: Publish MP4 to GitHub Release (direct 1-click download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: render-${{ github.run_number }}
+          name: "Render #${{ github.run_number }} (${{ inputs.output_name || 'kohistani_video.mp4' }})"
+          files: renders/*.mp4
